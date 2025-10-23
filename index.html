@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SreeKumaran & Co</title>
+  <style>
+    :root{
+      --accent:#4f46e5;
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:#0f172a;line-height:1.4}
+    .container{max-width:1100px;margin:24px auto;padding:0 16px}
+    header{background:#fff;border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    .nav-btn{background:transparent;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:600}
+    .nav-btn.active{background:rgba(79,70,229,0.08);color:var(--accent)}
+    .search{display:flex;align-items:center;gap:8px;background:var(--card);padding:8px;border-radius:12px;box-shadow:0 4px 10px rgba(2,6,23,0.04)}
+    input[type="search"]{border:0;outline:0;padding:8px;width:260px;background:transparent}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.04);display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .title{font-weight:700;font-size:15px}
+    .price{color:var(--accent);font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    .btn{padding:8px 10px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.primary{background:var(--accent);color:white}
+    .btn.ghost{background:transparent;border:1px solid #e6e9f2;color:var(--muted)}
+    .hero{display:flex;align-items:center;gap:20px;padding:18px;background:linear-gradient(90deg, rgba(79,70,229,0.06), rgba(6,182,212,0.03));border-radius:12px}
+    .hero img{width:160px;height:120px;object-fit:cover;border-radius:10px}
+    .badge{position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;border-radius:999px;padding:4px 7px;font-size:12px;font-weight:700}
+    section{display:none}
+    section.active{display:block}
+    footer{text-align:center;color:var(--muted);font-size:14px;padding:14px;margin-top:30px}
+    @media (max-width:640px){.hero{flex-direction:column;text-align:center}input[type="search"]{width:140px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="brand">
+            <div class="logo">SK</div>
+            <div>
+              <div style="font-weight:800;font-size:18px">SreeKumaran & Co</div>
+              <div class="muted" style="font-size:12px;margin-top:2px">Quality fabrics • Affordable prices</div>
+            </div>
+          </div>
+          <nav id="main-nav" style="margin-left:12px">
+            <button class="nav-btn active" data-route="home">Home</button>
+            <button class="nav-btn" data-route="mens">Men's Wear</button>
+            <button class="nav-btn" data-route="womens">Women's Wear</button>
+            <button class="nav-btn" data-route="children">Children's Wear</button>
+          </nav>
+        </div>
+        <div class="search">
+          <input id="searchBox" type="search" placeholder="Search products..." />
+        </div>
+      </div>
+    </header>
+
+    <section id="home" class="active">
+      <div class="hero">
+        <div style="flex:1">
+          <h1>Welcome to SreeKumaran & Co</h1>
+          <p class="muted">Discover men’s, women’s, and children’s collections — premium fabrics at great prices.</p>
+          <div style="margin-top:10px">
+            <button class="btn primary" onclick="goTo('mens')">Shop Men's</button>
+            <button class="btn ghost" onclick="goTo('womens')">Shop Women's</button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=900&q=60" alt="Textiles" />
+      </div>
+      <div id="home-grid" class="grid"></div>
+    </section>
+
+    <section id="mens"><h2>Men's Wear</h2><div id="mens-grid" class="grid"></div></section>
+    <section id="womens"><h2>Women's Wear</h2><div id="womens-grid" class="grid"></div></section>
+    <section id="children"><h2>Children's Wear</h2><div id="children-grid" class="grid"></div></section>
+
+    <footer>© <span id="year"></span> SreeKumaran & Co</footer>
+  </div>
+
+  <script>
+    const data = {
+      mens:[
+        {title:'Classic White Shirt',price:799,img:'https://images.unsplash.com/photo-1520975910114-6f5b35d6b3d6?auto=format&fit=crop&w=800&q=60'},
+        {title:'Slim Fit Jeans',price:1299,img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=60'}
+      ],
+      womens:[
+        {title:'Floral Dress',price:1499,img:'https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=800&q=60'},
+        {title:'Silk Saree',price:3999,img:'https://images.unsplash.com/photo-1520975698515-2e6f3f0d5dbd?auto=format&fit=crop&w=800&q=60'}
+      ],
+      children:[
+        {title:'Cartoon Tee',price:399,img:'https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=800&q=60'},
+        {title:'Kid Shorts',price:299,img:'https://images.unsplash.com/photo-1602810317126-8f8f2a5f48d8?auto=format&fit=crop&w=800&q=60'}
+      ]
+    };
+
+    function $(s){return document.querySelector(s)}
+    function $all(s){return [...document.querySelectorAll(s)]}
+    function formatINR(n){return '₹'+n.toLocaleString('en-IN')}
+    function makeCard(p){return `
+      <div class="card">
+        <img src="${p.img}" alt="">
+        <div class="title">${p.title}</div>
+        <div class="price">${formatINR(p.price)}</div>
+      </div>`}
+
+    function render(){
+      $('#home-grid').innerHTML = [...data.mens,...data.womens,...data.children].map(makeCard).join('')
+      $('#mens-grid').innerHTML = data.mens.map(makeCard).join('')
+      $('#womens-grid').innerHTML = data.womens.map(makeCard).join('')
+      $('#children-grid').innerHTML = data.children.map(makeCard).join('')
+    }
+
+    function goTo(id){
+      $all('section').forEach(s=>s.classList.remove('active'))
+      $('#'+id).classList.add('active')
+      $all('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.route===id))
+    }
+
+    $all('.nav-btn').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.route)))
+    document.getElementById('year').textContent=new Date().getFullYear()
+    render()
+  </script>
+</body>
+</html>
